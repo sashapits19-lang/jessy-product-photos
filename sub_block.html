@@ -1,0 +1,42 @@
+<script id="jessy-sub">
+(function(){
+var ru=/^\/ru(\/|$)/.test(location.pathname);
+var T=ru?{btn:'🔁 Заказывать регулярно −5%',h:'Регулярная доставка корма −5%',p:'Привезём этот корм снова через выбранный срок. Перед каждой отправкой напишем вам в Viber для подтверждения — можно изменить или отменить в любой момент.',every:'Каждые',w:'недели',w2:'недель',go:'Оформить',x:'Закрыть',note:'Скидку 5% менеджер применит при подтверждении заказа.',cm:'ПОДПИСКА −5%: привозить каждые {n} нед.'}:{btn:'🔁 Замовляти регулярно −5%',h:'Регулярна доставка корму −5%',p:'Привеземо цей корм знову через обраний час. Перед кожною відправкою напишемо вам у Viber для підтвердження — можна змінити чи скасувати будь-коли.',every:'Кожні',w:'тижні',w2:'тижнів',go:'Оформити',x:'Закрити',note:'Знижку 5% менеджер застосує під час підтвердження замовлення.',cm:'ПІДПИСКА −5%: привозити кожні {n} тиж.'};
+/* checkout: prefill comment */
+if(/\/checkout\/?$/.test(location.pathname)){
+  var s=null;try{s=JSON.parse(localStorage.getItem('jx_sub')||'null')}catch(e){}
+  if(!s||Date.now()-s.t>36e5)return;
+  var n=0,iv=setInterval(function(){n++;var ta=document.querySelector('textarea[name="Recipient[comment]"]');if(ta||n>40){clearInterval(iv)}if(!ta)return;
+    var line=T.cm.replace('{n}',s.n)+' — '+s.title;if(ta.value.indexOf(line)<0){ta.value=(ta.value?ta.value+'\n':'')+line;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}))}
+    var info=document.createElement('div');info.style.cssText='margin:8px 0;padding:8px 10px;border-radius:8px;background:#f0f8ec;color:#2f5f1f;font-size:14px';info.textContent='🔁 '+T.h+': '+T.every.toLowerCase()+' '+s.n+' '+(s.n<5?T.w:T.w2)+'. '+T.note;ta.parentElement.insertBefore(info,ta);
+    try{localStorage.removeItem('jx_sub')}catch(e){}
+  },500);
+  return;
+}
+/* product card of a food */
+function start(){
+  var crumbs=((document.querySelector('[class*=breadcrumb]')||{}).textContent||'');
+  if(!/корм/i.test(crumbs)||/ласощ|лакомств|миск|контейнер/i.test(crumbs))return;
+  if(document.getElementById('jx-sub'))return;
+  var main=[].slice.call(document.querySelectorAll('.j-buy-button-add[id^="j-buy-button-widget-"],.j-buy-button-remove[id^="j-buy-button-widget-"]')).filter(function(b){return b.offsetParent&&b.closest('.product-card--main,.product-card__order,.product-order')&&!b.closest('.catalogCard-box,.product-set,.productsSlider,#jessy-week-box,[class*=rcmb],[class*=slider]')})[0];
+  if(!main)return;
+  var title=((document.querySelector('h1')||{}).textContent||'').trim();
+  var w=document.createElement('div');w.id='jx-sub';
+  w.innerHTML='<style>#jx-sub{margin:10px 0}#jx-sub .o{width:100%;border:2px dashed #5cb646;background:#f6fbf3;color:#2f7a1f;font-weight:700;border-radius:10px;padding:10px;font-size:15px;cursor:pointer}#jx-subm{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}#jx-subm .bx{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:18px;font-size:14px;line-height:1.45}#jx-subm h3{margin:0 0 8px;font-size:18px}#jx-subm .iv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#jx-subm .iv label{border:1px solid #cfe6c6;border-radius:8px;padding:6px 10px;cursor:pointer}#jx-subm .iv input{margin-right:4px}#jx-subm .go{background:#5cb646;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:15px}#jx-subm .cl{background:none;border:0;color:#777;margin-left:10px}#jx-subm .nt{color:#666;font-size:13px;margin-top:8px}</style><button type="button" class="o">'+T.btn+'</button>';
+  var host=main.closest('.product-card__order')||main.parentElement;host.parentElement.insertBefore(w,host.nextSibling);
+  w.querySelector('.o').onclick=function(){
+    var m=document.createElement('div');m.id='jx-subm';
+    m.innerHTML='<div class="bx"><h3>'+T.h+'</h3><div>'+T.p+'</div><div class="iv">'+[3,4,6,8].map(function(n,i){return '<label><input type="radio" name="jxn" value="'+n+'"'+(i==1?' checked':'')+'>'+T.every+' '+n+' '+(n<5?T.w:T.w2)+'</label>'}).join('')+'</div><button type="button" class="go">'+T.go+'</button><button type="button" class="cl">'+T.x+'</button><div class="nt">'+T.note+'</div></div>';
+    document.body.appendChild(m);
+    m.onclick=function(e){if(e.target===m)m.remove()};m.querySelector('.cl').onclick=function(){m.remove()};
+    m.querySelector('.go').onclick=function(){
+      var n=+(m.querySelector('input[name=jxn]:checked')||{}).value||4;
+      try{localStorage.setItem('jx_sub',JSON.stringify({n:n,title:title,t:Date.now()}))}catch(e){}
+      if(main.classList.contains('j-buy-button-add'))main.click();
+      setTimeout(function(){location.href=(ru?'/ru':'')+'/checkout/'},1500);
+    };
+  };
+}
+var k=0,iv=setInterval(function(){k++;start();if(document.getElementById('jx-sub')||k>20)clearInterval(iv)},700);
+})();
+</script>
