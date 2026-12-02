@@ -7,7 +7,7 @@ function box(id){var d=document.createElement('div');d.id=id;d.innerHTML='<style
 function run(){
   if(document.getElementById('jx-vb-1'))return;
   var home=(p=='/'||p=='/ru/'),t=null,where='after';
-  if(home)t=document.getElementById('jessy-reviews')||document.getElementById('jessy-week-box');
+  if(home)t=document.getElementById('jx-reviews')||document.getElementById('jessy-week-box');
   else if(/\/checkout\/?$|\/store-reviews\/?$/.test(p))t=document.querySelector('.footer,footer');
   if(!t)return;
   var b=box('jx-vb-1');
