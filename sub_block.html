@@ -1,7 +1,7 @@
 <script id="jessy-sub">
 (function(){
 var ru=/^\/ru(\/|$)/.test(location.pathname);
-var T=ru?{btn:'🔁 Заказывать регулярно −5%',h:'Регулярная доставка корма −5%',p:'Привезём этот корм снова через выбранный срок. Перед каждой отправкой напишем вам в Viber для подтверждения — можно изменить или отменить в любой момент.',every:'Каждые',w:'недели',w2:'недель',go:'Оформить',x:'Закрыть',note:'Скидку 5% менеджер применит при подтверждении заказа.',cm:'ПОДПИСКА −5%: привозить каждые ',cm2:' нед.'}:{btn:'🔁 Замовляти регулярно −5%',h:'Регулярна доставка корму −5%',p:'Привеземо цей корм знову через обраний час. Перед кожною відправкою напишемо вам у Viber для підтвердження — можна змінити чи скасувати будь-коли.',every:'Кожні',w:'тижні',w2:'тижнів',go:'Оформити',x:'Закрити',note:'Знижку 5% менеджер застосує під час підтвердження замовлення.',cm:'ПІДПИСКА −5%: привозити кожні ',cm2:' тиж.'};
+var T=ru?{btn:'🔁 Заказывать регулярно −5%',h:'Регулярная доставка корма −5%',p:'Привезём этот корм снова через выбранный срок. Перед каждой отправкой напишем вам в Viber для подтверждения — можно изменить или отменить в любой момент.',every:'Каждые',w:'недели',w2:'недель',go:'Оформить',x:'Закрыть',note:'Скидка 5% на корм применяется автоматически (купон REGULAR5).',cm:'ПОДПИСКА −5%: привозить каждые ',cm2:' нед.'}:{btn:'🔁 Замовляти регулярно −5%',h:'Регулярна доставка корму −5%',p:'Привеземо цей корм знову через обраний час. Перед кожною відправкою напишемо вам у Viber для підтвердження — можна змінити чи скасувати будь-коли.',every:'Кожні',w:'тижні',w2:'тижнів',go:'Оформити',x:'Закрити',note:'Знижка 5% на корм застосовується автоматично (купон REGULAR5).',cm:'ПІДПИСКА −5%: привозити кожні ',cm2:' тиж.'};
 /* checkout: prefill comment */
 if(/\/checkout\/?$/.test(location.pathname)){
   var s=null;try{s=JSON.parse(localStorage.getItem('jx_sub')||'null')}catch(e){}
@@ -9,6 +9,7 @@ if(/\/checkout\/?$/.test(location.pathname)){
   var n=0,iv=setInterval(function(){n++;var ta=document.querySelector('textarea[name="Recipient[comment]"]');if(ta||n>40){clearInterval(iv)}if(!ta)return;
     var line=T.cm+s.n+T.cm2+' — '+s.title;if(ta.value.indexOf(line)<0){ta.value=(ta.value?ta.value+'\n':'')+line;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}))}
     var info=document.createElement('div');info.style.cssText='margin:8px 0;padding:8px 10px;border-radius:8px;background:#f0f8ec;color:#2f5f1f;font-size:14px';info.textContent='🔁 '+T.h+': '+T.every.toLowerCase()+' '+s.n+' '+(s.n<5?T.w:T.w2)+'. '+T.note;ta.parentElement.insertBefore(info,ta);
+    var ci=document.querySelector('.j-coupon-input');if(ci&&!/REGULAR5/i.test(document.body.innerText.match(/купон[^\n]{0,40}/i)||'')){var ad=document.querySelector('.j-coupon-add');if(ad)ad.click();setTimeout(function(){ci.value='REGULAR5';ci.dispatchEvent(new Event('input',{bubbles:true}));var sb=document.querySelector('.j-coupon-submit');if(sb)sb.click()},400)}
     try{localStorage.removeItem('jx_sub')}catch(e){}
   },500);
   return;
