@@ -1,0 +1,23 @@
+<script id="jessy-reviews">
+(function(){
+if(!/^\/(ru\/)?$/.test(location.pathname))return;
+var ru=/^\/ru\//.test(location.pathname);
+var R=[
+['Марина','Вольєр для тварин, брала для Чихуахуа. Задоволена на всі 100%, це найкращий вольєр, що в мене був. Його розміри це щось, він великий та зручний, найкращої якості не бачила в жодному вольєрі та зручності. Я просто в захваті, все що потрібно для тварини врахували. Менеджеру, велика вдячність, все пояснили та швидко відправили замовлення. Тепер моя малеча в затишку та комфорті.❤️','Вольєр Trixie'],
+['Анастасія','Чудовий магазин, все дійшло швидко, собачка задоволена, буду замовляти ще ☺️','Відгук про магазин'],
+['Альона','Зручні труси для нашої такси, вона їх не знімаю та вони виконують свою функцію. Також дякую магазину за швидку доставку.','Труси гігієнічні Waudog Vet'],
+['Тетяна','Дуже хороший лоток для котів! Високий і міцний.','Туалет для котів «Барсик»'],
+['Катерина','Чудова велика переноска, використовуємо для кота','Переноска Plast art'],
+['Екатерина','Большое спасибо за быструю доставку ❤️','Корм для кроликів Лорі']];
+function start(){
+if(document.getElementById('jx-reviews'))return;
+var anchor=document.getElementById('jessy-week-box');
+var b=document.createElement('section');b.id='jx-reviews';
+var t=ru?{h:'⭐ Что говорят покупатели',g:'4,8 ★ в Google — более 230 отзывов',a:'Все отзывы о магазине →'}:{h:'⭐ Що кажуть покупці',g:'4,8 ★ у Google — понад 230 відгуків',a:'Усі відгуки про магазин →'};
+var cards=R.map(function(r){return '<div class="c"><div class="s">★★★★★</div><div class="x">'+r[1]+'</div><div class="n"><b>'+r[0]+'</b> · '+r[2]+'</div></div>'}).join('');
+b.innerHTML='<style>#jx-reviews{margin:24px 0}#jx-reviews .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:10px}#jx-reviews h2{font-size:22px;margin:0}#jx-reviews .gg{color:#2f7a1f;font-weight:600;text-decoration:none}#jx-reviews .row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}#jx-reviews .c{flex:0 0 260px;scroll-snap-align:start;background:#fff;border:1px solid #e3eedd;border-radius:12px;padding:14px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:8px}#jx-reviews .s{color:#f5a623;letter-spacing:2px}#jx-reviews .x{flex:1;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}#jx-reviews .n{color:#666;font-size:13px}#jx-reviews .all{display:inline-block;margin-top:8px;color:#2b8a3e;font-weight:600}</style><div class="hd"><h2>'+t.h+'</h2><a class="gg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jessy+Pet+Shop+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96">'+t.g+'</a></div><div class="row">'+cards+'</div><a class="all" href="'+(ru?'/ru':'')+'/store-reviews/">'+t.a+'</a>';
+if(anchor&&anchor.parentElement){anchor.parentElement.insertBefore(b,anchor.nextSibling)}else{var m=document.querySelector('main')||document.body;m.appendChild(b)}
+}
+var n=0,iv=setInterval(function(){n++;if(document.getElementById('jessy-week-box')||n>20){clearInterval(iv);start()}},500);
+})();
+</script>
