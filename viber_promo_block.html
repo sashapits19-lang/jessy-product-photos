@@ -1,0 +1,18 @@
+<script id="jessy-viber-promo">
+(function(){
+var ru=/^\/ru(\/|$)/.test(location.pathname),p=location.pathname;
+var L='viber://pa?chatURI=jessypetshop&context=akcii&text='+encodeURIComponent(ru?'Хочу получать акции':'Хочу отримувати акції');
+var T=ru?{h:'Акции и скидки в Viber',s:'Раз в неделю — лучшие предложения. Подпишитесь и получите −5% на первый заказ.',b:'Подписаться в Viber'}:{h:'Акції та знижки у Viber',s:'Раз на тиждень — найкращі пропозиції. Підпишіться й отримайте −5% на перше замовлення.',b:'Підписатися у Viber'};
+function box(id){var d=document.createElement('div');d.id=id;d.innerHTML='<style>.jx-vb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0;padding:14px 16px;border-radius:12px;background:#f4effc;border:1px solid #d9c9f5;font-size:14px;line-height:1.4}.jx-vb b{font-size:16px;color:#4b2a8c}.jx-vb a{margin-left:auto;background:#7360f2;color:#fff!important;padding:10px 16px;border-radius:9px;font-weight:700;text-decoration:none;white-space:nowrap}</style><div class="jx-vb"><div>💜 <b>'+T.h+'</b><br>'+T.s+'</div><a href="'+L+'" rel="nofollow">'+T.b+'</a></div>';return d}
+function run(){
+  if(document.getElementById('jx-vb-1'))return;
+  var home=(p=='/'||p=='/ru/'),t=null,where='after';
+  if(home)t=document.getElementById('jessy-reviews')||document.getElementById('jessy-week-box');
+  else if(/\/checkout\/?$|\/store-reviews\/?$/.test(p))t=document.querySelector('.footer,footer');
+  if(!t)return;
+  var b=box('jx-vb-1');
+  if(/checkout|store-reviews/.test(p)){t.parentElement.insertBefore(b,t)}else{t.parentElement.insertBefore(b,t.nextSibling)}
+}
+var k=0,iv=setInterval(function(){k++;run();if(document.getElementById('jx-vb-1')||k>15)clearInterval(iv)},800);
+})();
+</script>
