@@ -1,0 +1,16 @@
+<script id="jessy-lowstock">
+(function(){
+var ru=/^\/ru(\/|$)/.test(location.pathname);
+function sku(){var e=document.querySelector('[itemprop=sku]');return e?(e.getAttribute('content')||e.textContent||'').trim():''}
+function run(L){
+  var s=sku();if(!s||!L[s]||document.getElementById('jx-low'))return;
+  var b=[].slice.call(document.querySelectorAll('.j-buy-button-add,.j-buy-button-remove')).filter(function(x){return x.offsetParent&&x.closest('.product-card--main,.product-card__order,.product-order,.product-card__buy-button')})[0];
+  if(!b)return;var n=L[s];
+  var d=document.createElement('div');d.id='jx-low';d.style.cssText='margin:8px 0;color:#d35400;font-weight:700;font-size:15px';
+  d.textContent='🔥 '+(ru?'Осталось '+n+' шт. — успейте заказать':'Залишилось '+n+' шт. — встигніть замовити');
+  var host=b.closest('.product-card__order')||b.parentElement;host.parentElement.insertBefore(d,host);
+}
+var day=new Date().toISOString().slice(0,10);
+fetch('https://raw.githubusercontent.com/sashapits19-lang/jessy-product-photos/main/lowstock.json?d='+day).then(function(r){return r.json()}).then(function(L){var k=0,iv=setInterval(function(){k++;run(L);if(document.getElementById('jx-low')||k>15)clearInterval(iv)},700)}).catch(function(){});
+})();
+</script>
