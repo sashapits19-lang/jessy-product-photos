@@ -5,7 +5,7 @@ function run(){
   var d=document.getElementById('jx-deliv');if(!d||document.getElementById('jx-trust'))return !!d;
   var a=document.createElement('a');a.id='jx-trust';a.href=(ru?'/ru':'')+'/store-reviews/';
   a.style.cssText='display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:14px;color:#333;text-decoration:none';
-  a.innerHTML='<span style="color:#f5a623;letter-spacing:1px">★★★★★</span><b>4,6</b> '+(ru?'в Google · более 230 отзывов':'у Google · понад 230 відгуків')+' <span style="color:#5cb646">›</span>';
+  a.innerHTML='<span style="color:#f5a623;">★</span><b>4,6</b> '+(ru?'в Google · более 230 отзывов':'у Google · понад 230 відгуків')+' <span style="color:#5cb646">›</span>';
   d.parentElement.insertBefore(a,d.nextSibling);return true;
 }
 var k=0,iv=setInterval(function(){k++;if(run()&&document.getElementById('jx-trust')||k>20)clearInterval(iv)},700);
