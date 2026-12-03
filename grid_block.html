@@ -5,7 +5,7 @@ function go(){
   var g=document.querySelector('ul.goods.goods--cards');if(!g)return;
   var b=document.querySelector('.j-layout-toggle-button[data-href*="view_type=grid_view"]');if(!b)return;
   try{localStorage.setItem('jx_grid','1')}catch(e){}
-  fetch(b.getAttribute('data-href'),{credentials:'include',headers:{Accept:'text/html'}}).then(function(){location.replace(location.href)}).catch(function(){});
+  fetch(b.getAttribute('data-href'),{credentials:'include',headers:{Accept:'text/html'}}).catch(function(){});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
